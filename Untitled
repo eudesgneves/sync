@@ -1,0 +1,45 @@
+Criando work pool 'default-agent-pool' (tipo process) se nao existir...
+Work pool named 'default-agent-pool' already exists. Use --overwrite to update it.
+Deploy dos flows...
+  bling-landing...
+? Would you like to configure schedules for this deployment? [y/n] (y): Traceback (most recent call last):
+  File "D:\python\Lib\site-packages\prefect\cli\_utilities.py", line 44, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\prefect\cli\_types.py", line 159, in sync_fn
+    return asyncio.run(async_fn(*args, **kwargs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\asyncio\base_events.py", line 685, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\prefect\cli\deploy\_commands.py", line 351, in deploy
+    await _run_single_deploy(
+  File "D:\python\Lib\site-packages\prefect\cli\deploy\_core.py", line 379, in _run_single_deploy
+    deployment_id = await apply_coro
+                    ^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\prefect\deployments\runner.py", line 719, in aapply
+    return await self._create(work_pool_name, image, version_info)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\prefect\deployments\runner.py", line 380, in _create
+    flow_id = await client.create_flow_from_name(self.flow_name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\prefect\client\orchestration\_flows\client.py", line 219, in create_flow_from_name
+    response = await self.request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\prefect\client\orchestration\base.py", line 53, in request
+    return await self._client.send(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\prefect\client\base.py", line 394, in send
+    response.raise_for_status()
+  File "D:\python\Lib\site-packages\prefect\client\base.py", line 163, in raise_for_status
+    raise PrefectHTTPStatusError.from_httpx_error(exc) from exc.__cause__
+prefect.exceptions.PrefectHTTPStatusError: Client error '422 Unprocessable Entity' for url 'http://127.0.0.1:4200/api/flows/'        
+Response: {'exception_message': 'Invalid request received.', 'exception_detail': [{'loc': ['body', 'labels'], 'msg': 'extra fields not permitted', 'type': 'value_error.extra'}], 'request_body': {'name': 'bling-landing', 'tags': [], 'labels': {}}}
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422
+An exception occurred.

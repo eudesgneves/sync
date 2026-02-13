@@ -1,0 +1,18 @@
+# Prefect 3 — mínimo: 1 container, SQLite (sem Postgres/Redis).
+# Uso (na raiz do projeto): docker compose -f docker/prefect.yml up -d
+# UI: http://localhost:4200
+# Na sua máquina: $env:PREFECT_API_URL="http://127.0.0.1:4200/api"
+
+services:
+  prefect:
+    image: prefecthq/prefect:3-latest
+    container_name: prefect_server
+    command: prefect server start --host 0.0.0.0
+    ports:
+      - "4200:4200"
+    volumes:
+      - prefect_data:/root/.prefect
+    restart: unless-stopped
+
+volumes:
+  prefect_data:
